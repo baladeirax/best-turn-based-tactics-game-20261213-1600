@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebanner Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>TIDEBANNER <span>TACTICS</span></h1>
+      <p id="objective">Win: rout all 6 raiders before Round 12 &middot; Lose: Captain Mara falls</p>
+    </div>
+    <div id="roundbox">
+      <div id="round-label">ROUND 1 / 12</div>
+      <div id="phase-label">Your move</div>
+    </div>
+    <nav id="turn-strip" aria-label="Turn order"></nav>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="780" height="585"></canvas>
+      <div id="banner" hidden></div>
+      <div id="endcard" hidden></div>
+    </div>
+
+    <aside id="side">
+      <section id="unit-card" class="panel"></section>
+      <section id="preview-card" class="panel"></section>
+      <section id="actions" class="panel">
+        <button id="btn-ability" type="button">Ability</button>
+        <button id="btn-wait" type="button">Wait (Space)</button>
+        <button id="btn-undo" type="button">Undo move</button>
+        <button id="btn-restart" type="button">Restart</button>
+      </section>
+      <section id="legend" class="panel">
+        <h2>Terrain &amp; combos</h2>
+        <ul>
+          <li><i class="sw forest"></i>Forest: &minus;25% to be hit, costs 2 to enter</li>
+          <li><i class="sw hill"></i>High ground: +15% hit, +1 ranged damage</li>
+          <li><i class="sw water"></i>Tidewater &amp; ruins: impassable, funnels the fight</li>
+          <li><i class="sw aura"></i>Captain aura: allies beside Mara +10% hit</li>
+          <li><i class="sw guard"></i>Shieldguard: allies beside Bram take &minus;3 damage</li>
+          <li>Flank an enemy from opposite sides: +15% hit</li>
+          <li>Mouse: move &middot; hover = preview &middot; click = strike &middot; Keys: arrows, Enter, Space, Esc</li>
+        </ul>
+      </section>
+      <section id="log-panel" class="panel">
+        <h2>Combat log</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
